@@ -12,7 +12,7 @@ strategy RPG. No build step, no dependencies, no JavaScript framework.
 | --- | --- |
 | `index.html` | The whole site. Generated — edit the design source, not this. |
 | `assets/*.jpg` | Screenshots, capped at 1800px wide, progressive JPEG q88. |
-| `nico-toneff-ai-portfolio.pdf` | The PDF the header button links to. |
+| `nico-toneff-ai-portfolio.pdf` | The 17-slide deck, exported to PDF from Claude Design. |
 | `design/AI Portfolio Site.dc.html` | Source of truth for page content and layout. |
 | `tools/from-design.py` | Lowers the design source into `index.html`. |
 | `tools/optimize-assets.py` | Re-encodes full-res screenshots into `assets/`. |
@@ -61,10 +61,11 @@ python3 -m http.server 4173
 
 ## Known gaps
 
-- The deck (`deck.html` in the Claude Design project) is not ported. It needs a
-  standalone rewrite of the slide-stage component before it can be hosted here.
-- The PDF is built from `case-studies/` in the private `portfolio` repo and
-  covers career-automation where this site covers the Jira flow timelapse. The
-  two are companions, not mirrors.
+- The deck ships as a PDF export only. The interactive version (`deck.html` in
+  the Claude Design project) is not ported — it needs a standalone rewrite of the
+  slide-stage component before it can be hosted here.
+- The PDF is exported by hand from Claude Design, not built by anything in this
+  repo. Re-export and overwrite `nico-toneff-ai-portfolio.pdf` when the deck
+  changes; nothing checks that it is in sync with the page.
 - The repo labels in sections 02–04 (`vi-dashboard`, `mtgdb`, `game-one`) link to
   the GitHub profile; those repos are currently private.
